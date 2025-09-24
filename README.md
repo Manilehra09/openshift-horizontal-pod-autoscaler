@@ -66,7 +66,7 @@ spec:
 
 4. Configure HPA
    ```bash
-   oc autoscale deployment myapp \
+   oc autoscale deployment app1 \
    --cpu-percent=50 \
    --min=1 \
    --max=5
@@ -81,10 +81,14 @@ spec:
 ---
 
 # Generate CPU load
+First find the pod name.
+```bash
+podname=$(oc get pods -l app=app1 --no-headers|awk '{print $1}')
+```
 
 You can exec into the pod and run a CPU-intensive loop:
 ```bash
-oc exec -it <name of the pod> -- /bin/sh
+oc exec -it $podname -- /bin/sh
 # Inside the pod:
 while true; do md5sum /dev/urandom; done
 ```
